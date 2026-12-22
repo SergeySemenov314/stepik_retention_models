@@ -12,13 +12,13 @@ EVENTS_PATH = os.path.join(BASE_DIR, 'event_data_train.csv')
 SUBMISSIONS_PATH = os.path.join(BASE_DIR, 'submissions_data_train.csv')
 OUTPUT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'backend', 'data', 'users_features.json')
 
-# Базовые 13 признаков + 6 полиномиальных (как в лучшей XGB модели из notebook)
+# 13 base features and 6 polynomial features (as in the best XGB notebook model)
 BASE_FEATURES = [
     'days', 'steps_tried', 'correct', 'wrong', 'correct_ratio', 'viewed', 'passed',
     'view_to_pass_ratio', 'first_try_ratio', 'active_hours', 'last_sub_correct',
     'attempts_per_step', 'first_day_ratio'
 ]
-# Отобранные полиномиальные признаки (XGB Best ROC-AUC)
+# Selected polynomial features (XGB Best ROC-AUC)
 SELECTED_POLY_FEATURES = [
     'view_to_pass_ratio active_hours',  # view_to_pass_ratio * active_hours
     'days first_try_ratio',             # days * first_try_ratio
@@ -138,7 +138,7 @@ def main():
 
     X = X[['user_id'] + BASE_FEATURES]
 
-    # Добавляем полиномиальные признаки (как в notebook)
+    # Add polynomial features (as in the notebook)
     X['view_to_pass_ratio active_hours'] = X['view_to_pass_ratio'] * X['active_hours']
     X['days first_try_ratio'] = X['days'] * X['first_try_ratio']
     X['wrong viewed'] = X['wrong'] * X['viewed']

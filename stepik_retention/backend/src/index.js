@@ -42,7 +42,7 @@ app.get('/api/predict/:userId', async (req, res) => {
     return res.status(404).json({
       error: 'User not found',
       userId,
-      message: 'Пользователь не найден в датасете'
+      message: 'User not found in the dataset'
     });
   }
 

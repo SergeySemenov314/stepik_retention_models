@@ -1,7 +1,7 @@
 """
 Stepik Retention Model - Training script
-Обучает лучшую XGBoost модель (XGB Best ROC-AUC) с полиномиальными признаками.
-Сохраняет model.pkl, feature_config.pkl, poly.pkl для инференса.
+Trains the best XGBoost model (XGB Best ROC-AUC) with polynomial features.
+Saves model.pkl, feature_config.pkl, and poly.pkl for inference.
 """
 import pandas as pd
 import numpy as np
@@ -26,7 +26,7 @@ SELECTED_POLY = [
     'view_to_pass_ratio active_hours', 'days first_try_ratio', 'wrong viewed',
     'days wrong', 'wrong^2', 'steps_tried viewed'
 ]
-# Лучшие параметры из notebook (XGB Best ROC-AUC)
+# Best parameters from the notebook (XGB Best ROC-AUC)
 XGB_PARAMS = {
     'subsample': 0.9, 'reg_lambda': 1, 'reg_alpha': 1, 'n_estimators': 400,
     'min_child_weight': 1, 'max_depth': 3, 'learning_rate': 0.01,
@@ -198,7 +198,7 @@ def main():
     print(f"Training samples: {len(X)}")
     print(f"Class balance: {y.value_counts().to_dict()}")
 
-    # Полиномиальные признаки (как в notebook)
+    # Polynomial features (as in the notebook)
     poly = PolynomialFeatures(degree=2, include_bias=False, interaction_only=False)
     X_poly = poly.fit_transform(X)
     poly_names = poly.get_feature_names_out(BASE_FEATURES)
@@ -226,7 +226,7 @@ def main():
     joblib.dump({'base_features': BASE_FEATURES, 'selected_poly_features': SELECTED_POLY},
                 os.path.join(OUTPUT_DIR, 'feature_config.pkl'))
     joblib.dump(poly, os.path.join(OUTPUT_DIR, 'poly.pkl'))
-    print(f"\nМодель сохранена в {OUTPUT_DIR}")
+    print(f"\nModel saved to {OUTPUT_DIR}")
 
 
 if __name__ == '__main__':

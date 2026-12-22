@@ -1,7 +1,7 @@
 """
 Stepik Retention Model - Inference API
-Загружает лучшую XGBoost модель (XGB Best ROC-AUC) из notebook.
-Использует 19 признаков: 13 базовых + 6 полиномиальных.
+Loads the best XGBoost model (XGB Best ROC-AUC) from the notebook.
+Uses 19 features: 13 base features and 6 polynomial features.
 """
 import os
 import joblib
@@ -12,7 +12,7 @@ import numpy as np
 app = FastAPI(title="Stepik Retention Model API")
 
 MODEL_DIR = os.path.join(os.path.dirname(__file__), 'models')
-# Порядок признаков как в X_train_final (base + selected_poly)
+# Feature order matches X_train_final (base + selected_poly)
 BASE_FEATURES = [
     'days', 'steps_tried', 'correct', 'wrong', 'correct_ratio', 'viewed', 'passed',
     'view_to_pass_ratio', 'first_try_ratio', 'active_hours', 'last_sub_correct',
@@ -43,12 +43,12 @@ def startup():
 
 
 class PredictRequest(BaseModel):
-    features: dict  # 19 признаков: 13 базовых + 6 полиномиальных
+    features: dict  # 19 features: 13 base features and 6 polynomial features
 
 
 @app.post("/predict")
 def predict(req: PredictRequest):
-    """Предсказание по лучшей XGBoost модели (19 признаков)."""
+    """Predict course completion with the best XGBoost model (19 features)."""
     if model is None:
         raise HTTPException(status_code=503, detail="Model not loaded")
 
@@ -64,7 +64,7 @@ def predict(req: PredictRequest):
     return {
         "will_complete": bool(pred),
         "probability": round(proba, 4),
-        "prediction": "Пройдёт курс" if pred else "Не пройдёт курс"
+        "prediction": "Will complete the course" if pred else "Will not complete the course"
     }
 
 
